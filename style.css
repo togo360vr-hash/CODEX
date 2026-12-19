@@ -1,0 +1,30 @@
+:root { --bg:#f4f1ea; --fg:#1f2a44; --acc:#d7263d; --muted:#6b7280; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--fg);
+  display: flex; flex-direction: column; min-height: 100dvh;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+header, nav { display: flex; gap: .5rem; align-items: center; padding: .75rem 1rem; }
+header { justify-content: space-between; background: var(--fg); color: #fff; }
+header select { font-size: 1rem; padding: .4rem; border-radius: .4rem; max-width: 70%; }
+main { flex: 1; padding: 1.5rem 1rem; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.chi { color: var(--muted); font-size: .9rem; margin: 0 0 .5rem; min-height: 1.2em; }
+.jp { font-size: clamp(1.5rem, 7vw, 2rem); line-break: strict; line-height: 1.4; margin: 0 0 .75rem;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; }
+.romaji { font-size: 1.15rem; color: var(--acc); margin: 0 0 .5rem; }
+.it { font-size: 1rem; color: var(--muted); margin: 0 0 1.5rem; }
+.azioni { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+button {
+  font-size: 1rem; padding: .9rem .5rem; border: 0; border-radius: .6rem;
+  background: var(--fg); color: #fff; cursor: pointer;
+}
+button:disabled { opacity: .4; cursor: default; }
+button.attivo { background: var(--acc); }
+.velocita { display: block; margin-top: 1.25rem; color: var(--muted); font-size: .9rem; }
+.velocita input { width: 60%; vertical-align: middle; }
+.stato { min-height: 1.5em; margin-top: 1rem; font-size: .9rem; color: var(--acc); }
+nav { justify-content: space-between; }
+nav button { flex: 1; }

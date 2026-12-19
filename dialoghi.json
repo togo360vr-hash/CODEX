@@ -1,0 +1,28 @@
+[
+  {
+    "titolo": "Al ristorante",
+    "battute": [
+      { "chi": "Cameriere", "jp": "いらっしゃいませ。何名様ですか。", "romaji": "Irasshaimase. Nanmei-sama desu ka.", "it": "Benvenuti. Quante persone siete?" },
+      { "chi": "Cliente", "jp": "二人です。", "romaji": "Futari desu.", "it": "Siamo in due." },
+      { "chi": "Cameriere", "jp": "こちらへどうぞ。", "romaji": "Kochira e dōzo.", "it": "Prego, da questa parte." },
+      { "chi": "Cliente", "jp": "すみません、メニューをお願いします。", "romaji": "Sumimasen, menyū o onegai shimasu.", "it": "Mi scusi, il menù per favore." },
+      { "chi": "Cameriere", "jp": "はい、どうぞ。お飲み物は何にしますか。", "romaji": "Hai, dōzo. O-nomimono wa nani ni shimasu ka.", "it": "Ecco a lei. Cosa prendete da bere?" },
+      { "chi": "Cliente", "jp": "お茶を二つください。", "romaji": "O-cha o futatsu kudasai.", "it": "Due tè, per favore." },
+      { "chi": "Cliente", "jp": "ラーメンと餃子をお願いします。", "romaji": "Rāmen to gyōza o onegai shimasu.", "it": "Ramen e gyoza, per favore." },
+      { "chi": "Cameriere", "jp": "かしこまりました。少々お待ちください。", "romaji": "Kashikomarimashita. Shōshō o-machi kudasai.", "it": "Certamente. Attenda un momento, prego." }
+    ]
+  },
+  {
+    "titolo": "Presentarsi",
+    "battute": [
+      { "chi": "Tanaka", "jp": "はじめまして。田中です。", "romaji": "Hajimemashite. Tanaka desu.", "it": "Piacere di conoscerti. Sono Tanaka." },
+      { "chi": "Mario", "jp": "はじめまして。マリオです。よろしくお願いします。", "romaji": "Hajimemashite. Mario desu. Yoroshiku onegai shimasu.", "it": "Piacere. Sono Mario. Molto lieto." },
+      { "chi": "Tanaka", "jp": "マリオさんはどこから来ましたか。", "romaji": "Mario-san wa doko kara kimashita ka.", "it": "Mario, da dove vieni?" },
+      { "chi": "Mario", "jp": "イタリアから来ました。", "romaji": "Itaria kara kimashita.", "it": "Vengo dall'Italia." },
+      { "chi": "Tanaka", "jp": "お仕事は何ですか。", "romaji": "O-shigoto wa nan desu ka.", "it": "Che lavoro fai?" },
+      { "chi": "Mario", "jp": "エンジニアです。田中さんは？", "romaji": "Enjinia desu. Tanaka-san wa?", "it": "Sono ingegnere. E tu, Tanaka?" },
+      { "chi": "Tanaka", "jp": "私は先生です。", "romaji": "Watashi wa sensei desu.", "it": "Io sono insegnante." },
+      { "chi": "Mario", "jp": "そうですか。これからよろしくお願いします。", "romaji": "Sō desu ka. Kore kara yoroshiku onegai shimasu.", "it": "Ah, davvero. Spero di trovarmi bene con te." }
+    ]
+  }
+]
