@@ -1,12 +1,13 @@
 # My Poppy Lab — sito hobbistico
 
-Sito statico, nessun cookie né tracker. Home in `index.html`, catalogo in `catalogo/` (servito su `/catalogo/`).
+Sito statico, nessun cookie né tracker. È una vetrina separata: il catalogo resta dov'è (https://poppylab.netlify.app/) e la home ci rimanda con i link.
 
-## Pubblicare su Netlify (sito poppylab)
-- Drag & drop: trascina l'intera cartella `mypoppylab` in Deploys.
-- Da GitHub: Base directory `mypoppylab`, build command vuoto, publish `.` (già in `netlify.toml`).
+## Pubblicare su Netlify come sito nuovo
+- app.netlify.com → Add new project → Deploy manually → trascina la cartella `mypoppylab`.
+- Poi Project configuration → Change project name (es. `mypoppylab` → mypoppylab.netlify.app).
+- Da GitHub invece: nuovo progetto, Base directory `mypoppylab`, build command vuoto.
 
-Catalogo: prodotti in `catalogo/prodotti.js`, foto in `catalogo/img/` (grandi) e `catalogo/th/` (miniature), stesso id.
+L'indirizzo del catalogo si cambia nella costante `CATALOGO` in `index.html`.
 
 ## Personalizzare
 1. Metti le foto in `foto/` (`chi-sono.jpg`, `01.jpg`…`06.jpg`, quadrate, ~1200px, <300 KB).

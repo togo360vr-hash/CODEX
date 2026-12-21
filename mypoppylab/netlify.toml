@@ -1,7 +1,2 @@
 [build]
   publish = "."
-
-[[redirects]]
-  from = "/catalogo"
-  to = "/catalogo/"
-  status = 301
