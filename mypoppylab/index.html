@@ -60,6 +60,10 @@ section h2{font-size:2rem;text-align:center;margin-bottom:10px}
 .valore h3{font-size:1.25rem;margin:10px 0 6px}
 .valore span{font-size:1.8rem}
 .contatti{text-align:center;background:var(--carta)}
+.catalogo{background:var(--carta)}
+.cornice{border-radius:var(--r);overflow:hidden;background:#1a1412;box-shadow:0 10px 30px rgba(43,34,32,.18)}
+.cornice iframe{display:block;width:100%;height:min(85vh,860px);border:0}
+.catalogo .sotto:last-child{margin:22px 0 0}
 .contatti p{max-width:560px;margin:0 auto 26px;color:var(--tenue)}
 footer{padding:36px 0;font-size:.85rem;color:var(--tenue);text-align:center}
 footer p+p{margin-top:8px}
@@ -87,7 +91,7 @@ footer p+p{margin-top:8px}
 <header>
   <div class="wrap">
     <a class="logo" href="#"><svg><use href="#papavero"/></svg>My Poppy Lab</a>
-    <nav><a href="#chi">Chi sono</a><a href="#creazioni">Creazioni</a><a href="#contatti">Seguimi</a></nav>
+    <nav><a href="#chi">Chi sono</a><a href="#creazioni">Creazioni</a><a href="#catalogo">Catalogo</a><a href="#contatti">Seguimi</a></nav>
   </div>
 </header>
 
@@ -98,7 +102,7 @@ footer p+p{margin-top:8px}
       <span class="motto">handmade with passion</span>
       <h1>Ago, filo e tanta<br><em>pazienza</em></h1>
       <p>Benvenuti nel mio lab, dove tutto prende forma: piccoli gioielli intrecciati a mano con perline giapponesi in vetro Miyuki, creati su misura e per passione a Cagliari.</p>
-      <div class="azioni"><a class="btn" data-ig href="https://www.instagram.com/mypoppylab/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>@mypoppylab</a><a class="btn chiaro" data-catalogo href="https://poppylab.netlify.app/" target="_blank" rel="noopener">Sfoglia tutte le creazioni</a></div>
+      <div class="azioni"><a class="btn" data-ig href="https://www.instagram.com/mypoppylab/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>@mypoppylab</a><a class="btn chiaro" href="#catalogo">Sfoglia il catalogo</a></div>
     </div>
   </section>
 
@@ -118,7 +122,15 @@ footer p+p{margin-top:8px}
       <h2>Dal mio tavolo da lavoro</h2>
       <p class="sotto">Una selezione dei miei lavori con perline Miyuki.</p>
       <div class="galleria" id="galleria"></div>
-      <p class="sotto" style="margin:32px 0 0"><a data-catalogo href="https://poppylab.netlify.app/" target="_blank" rel="noopener">Guarda la raccolta completa →</a></p>
+    </div>
+  </section>
+
+  <section class="catalogo" id="catalogo">
+    <div class="wrap">
+      <h2>Il catalogo completo</h2>
+      <p class="sotto">Tutte le creazioni, una per una: tocca una foto per ingrandirla e scorrere le altre.</p>
+      <div class="cornice"><iframe id="cat" title="Catalogo My Poppy Lab" loading="lazy" src="https://poppylab.netlify.app/"></iframe></div>
+      <p class="sotto"><a data-catalogo href="https://poppylab.netlify.app/" target="_blank" rel="noopener">Apri il catalogo a schermo intero ↗</a></p>
     </div>
   </section>
 
@@ -181,9 +193,16 @@ const segnaposto = () => {
   return d;
 };
 const g = document.getElementById("galleria");
+const cat = document.getElementById("cat");
+cat.src = CATALOGO;
 CREAZIONI.forEach(c => {
   const a = document.createElement("a");
   a.href = c.post || INSTAGRAM; a.target = "_blank"; a.rel = "noopener";
+  if (c.post) a.addEventListener("click", e => {
+    e.preventDefault();
+    cat.src = c.post;
+    document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+  });
   const f = document.createElement("figure");
   const img = new Image();
   img.loading = "lazy"; img.alt = c.testo; img.src = c.file;
