@@ -9,6 +9,8 @@
 <meta property="og:title" content="My Poppy Lab">
 <meta property="og:description" content="Gioielli con perline Miyuki intrecciati a mano, per passione. Seguimi su Instagram.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://poppylab.netlify.app/">
+<meta property="og:image" content="https://poppylab.netlify.app/foto/chi-sono.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BA%3C/text%3E%3C/svg%3E">
 <style>
 :root{--rosso:#c9705a;--rosso-scuro:#9c4f3d;--salmone:#eaa792;--teal:#3f7a72;--crema:#f6efe4;--carta:#fffdf9;--inchiostro:#2b2220;--tenue:#7a6a5d;--kraft:#c8a57a;--oro:#c99a3e;--r:18px}
@@ -97,7 +99,7 @@ footer p+p{margin-top:8px}
       <span class="motto">handmade with passion</span>
       <h1>Ago, filo e tanta<br><em>pazienza</em></h1>
       <p>Benvenuti nel mio lab, dove tutto prende forma: piccoli gioielli intrecciati a mano con perline in vetro Miyuki e pochette in tessuto, creati per passione a Cagliari.</p>
-      <div class="azioni"><a class="btn" data-ig href="https://www.instagram.com/mypoppylab/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>@mypoppylab</a><a class="btn chiaro" data-catalogo href="https://poppylab.netlify.app/" target="_blank" rel="noopener">Sfoglia tutte le creazioni</a></div>
+      <div class="azioni"><a class="btn" data-ig href="https://www.instagram.com/mypoppylab/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>@mypoppylab</a><a class="btn chiaro" data-catalogo href="/catalogo/">Sfoglia tutte le creazioni</a></div>
     </div>
   </section>
 
@@ -117,7 +119,7 @@ footer p+p{margin-top:8px}
       <h2>Dal mio tavolo da lavoro</h2>
       <p class="sotto">Una selezione dei miei lavori con perline Miyuki.</p>
       <div class="galleria" id="galleria"></div>
-      <p class="sotto" style="margin:32px 0 0"><a data-catalogo href="https://poppylab.netlify.app/" target="_blank" rel="noopener">Guarda la raccolta completa →</a></p>
+      <p class="sotto" style="margin:32px 0 0"><a data-catalogo href="/catalogo/">Guarda la raccolta completa →</a></p>
     </div>
   </section>
 
@@ -151,7 +153,7 @@ footer p+p{margin-top:8px}
 <script>
 /* ==== CONFIGURAZIONE: modifica solo qui ==== */
 const INSTAGRAM = "https://www.instagram.com/mypoppylab/";
-const CATALOGO = "https://poppylab.netlify.app/";
+const CATALOGO = "/catalogo/";
 /* Metti le foto in /foto e aggiungile qui (file, didascalia, link opzionale al post) */
 const CREAZIONI = [
   { file: "foto/03.jpg", testo: "Orecchini margherita", post: CATALOGO + "#p03" },
@@ -182,7 +184,7 @@ const segnaposto = () => {
 const g = document.getElementById("galleria");
 CREAZIONI.forEach(c => {
   const a = document.createElement("a");
-  a.href = c.post || INSTAGRAM; a.target = "_blank"; a.rel = "noopener";
+  a.href = c.post || INSTAGRAM; if (!c.post) { a.target = "_blank"; a.rel = "noopener"; }
   const f = document.createElement("figure");
   const img = new Image();
   img.loading = "lazy"; img.alt = c.testo; img.src = c.file;

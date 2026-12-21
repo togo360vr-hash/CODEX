@@ -1,6 +1,12 @@
 # My Poppy Lab — sito hobbistico
 
-Sito statico (un solo file, nessun cookie, nessun tracker). Si pubblica gratis su GitHub Pages, Netlify o qualsiasi hosting.
+Sito statico, nessun cookie né tracker. Home in `index.html`, catalogo in `catalogo/` (servito su `/catalogo/`).
+
+## Pubblicare su Netlify (sito poppylab)
+- Drag & drop: trascina l'intera cartella `mypoppylab` in Deploys.
+- Da GitHub: Base directory `mypoppylab`, build command vuoto, publish `.` (già in `netlify.toml`).
+
+Catalogo: prodotti in `catalogo/prodotti.js`, foto in `catalogo/img/` (grandi) e `catalogo/th/` (miniature), stesso id.
 
 ## Personalizzare
 1. Metti le foto in `foto/` (`chi-sono.jpg`, `01.jpg`…`06.jpg`, quadrate, ~1200px, <300 KB).
