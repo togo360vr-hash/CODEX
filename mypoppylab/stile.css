@@ -1,0 +1,145 @@
+@font-face{font-family:Poppins;font-weight:300;font-display:swap;src:url(font/poppins-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(font/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(font/poppins-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light;--salmone:#eaa792;--nero:#1d1a19;--bianco:#fff;--rosso:#c8323a;--verde:#1f5a52;--scuro:#1a1412;--lato:max(20px,calc((100vw - 1240px)/2))}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{font:400 17px/1.55 Poppins,"Segoe UI",sans-serif;color:var(--nero);background:var(--bianco);overflow-x:clip}
+h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2rem,4.4vw,3.25rem)}
+p{max-width:36em;text-wrap:pretty}
+a{color:inherit}
+img,canvas,svg{display:block}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--nero);outline-offset:3px}
+
+/* filo di perline che si riempie scorrendo */
+.filo{position:fixed;inset:0 0 auto;height:9px;z-index:5;pointer-events:none}
+.filo i{display:block;height:100%;width:100%;clip-path:inset(0 100% 0 0);
+  background:linear-gradient(#fff8,#fff0 40%,#0004),repeating-linear-gradient(90deg,var(--rosso) 0 8px,#5c1216 8px 9px,#f4efe9 9px 17px,#8b8178 17px 18px,var(--nero) 18px 26px,#000 26px 27px,#d9a93a 27px 35px,#7a5810 35px 36px)}
+
+.testa{position:absolute;inset:0 0 auto;z-index:3;display:flex;align-items:center;gap:20px 48px;padding:24px var(--lato)}
+.marchio{display:flex;align-items:center;gap:12px;font-weight:700;text-decoration:none}
+nav{display:flex;gap:28px}
+nav a,.riga-titolo a{text-decoration:none;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 2px no-repeat;transition:background-size .3s}
+nav a:hover,.riga-titolo a{background-size:100% 2px}
+
+.tasto{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:2px solid var(--nero);border-radius:6px;background:var(--nero);color:#fff;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s;box-shadow:0 0 0 var(--nero)}
+.tasto.vuoto{background:none;color:inherit}
+.tasto:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--ombra,var(--rosso))}
+.tasto:active{transform:none;box-shadow:none}
+.azioni{display:flex;flex-wrap:wrap;gap:12px}
+
+.hero{position:relative;background:var(--salmone);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:min(100svh,860px);padding:0 var(--lato)}
+.hero-testo{align-self:center;padding:110px 0 60px}
+.hero h1{font-size:clamp(3.1rem,8vw,7rem);line-height:.94;letter-spacing:-.045em}
+.hero h1 span{display:block;font-weight:300}
+.hero p{font-size:1.15rem;margin-top:28px;max-width:27em}
+.hero-ciondolo{position:relative;display:flex;flex-direction:column}
+#ciondolo{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#ciondolo:active{cursor:grabbing}
+.motivi{position:relative;margin-top:auto;padding:0 0 26px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.motivi button,.partenze button{width:58px;height:58px;padding:7px;border:2px solid transparent;border-radius:6px;background:none;transition:transform .2s,background .2s}
+.motivi button:hover,.partenze button:hover{transform:translateY(-4px)}
+.motivi button[aria-pressed=true]{background:#fff}
+.motivi canvas,.partenze canvas{width:100%;height:100%}
+
+.riga-titolo{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:0 var(--lato);margin-bottom:32px}
+.creazioni{padding:96px 0 88px}
+.frecce{display:flex;gap:8px}
+.frecce button{width:50px;height:50px;border:2px solid var(--nero);border-radius:6px;background:none;display:grid;place-items:center;transition:background .2s,color .2s,opacity .2s}
+.frecce button:hover:not(:disabled){background:var(--nero);color:#fff}
+.frecce button:disabled{opacity:.25;cursor:default}
+.frecce svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.5}
+.nastro{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--lato);padding:4px var(--lato);scrollbar-width:none}
+.nastro::-webkit-scrollbar{display:none}
+.nastro a{flex:none;scroll-snap-align:start;text-decoration:none}
+.nastro span{display:block;overflow:hidden;height:clamp(340px,58vh,540px);background:var(--salmone)}
+.nastro img{height:100%;width:auto;max-width:none;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.nastro a:hover img{transform:scale(1.05)}
+.nastro b{display:block;margin-top:12px}
+
+.chi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--verde);color:#fff}
+.chi img{width:100%;height:100%;max-height:680px;object-fit:cover}
+.chi>div{align-self:center;padding:72px var(--lato) 72px clamp(24px,6vw,88px)}
+.chi p{margin:22px 0 30px;font-size:1.1rem}
+.chi ul{list-style:none;padding:0;font-weight:700;font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.3}
+.chi li{padding:12px 0;border-top:2px solid #ffffff40}
+
+.disegna{padding:104px var(--lato) 96px}
+.disegna-testo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:44px}
+.banco{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.95fr) minmax(0,.75fr);gap:36px;align-items:stretch}
+.tela{background:#f1efee;border-radius:6px;padding:14px;align-self:start}
+#schema{width:100%;aspect-ratio:13/14;touch-action:none;cursor:crosshair}
+.prova{background:var(--salmone);border-radius:6px;position:relative;min-height:320px;overflow:hidden}
+.prova canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.tavolozza{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.tavolozza button{aspect-ratio:1;max-height:56px;width:100%;padding:0;border:2px solid transparent;border-radius:6px;background:none;display:grid;place-items:center}
+.tavolozza canvas{width:min(78%,42px);height:auto;transition:transform .2s}
+.tavolozza button:hover canvas{transform:scale(1.12)}
+.tavolozza button[aria-pressed=true]{border-color:var(--nero)}
+.nome-colore{margin:8px 0 20px;font-weight:700}
+.partenze{display:flex;flex-wrap:wrap;gap:2px;margin-left:-7px}
+.partenze button{width:52px;height:52px}
+.strumenti{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:14px 0 18px}
+.strumenti label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.strumenti input{width:20px;height:20px;accent-color:var(--nero)}
+.strumenti button{min-height:44px;border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:4px}
+.strumenti button:disabled{opacity:.35;cursor:default}
+.conta{margin-bottom:18px;font-variant-numeric:tabular-nums}
+.comandi .tasto{padding:0 18px}
+.esito{min-height:1.6em;margin-top:12px;font-size:15px}
+
+.origami{background:#d8e4ee;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:72px var(--lato);overflow:hidden}
+.origami p{margin:20px 0 28px;font-size:1.1rem}
+.busta{position:relative;width:min(100%,420px);aspect-ratio:300/210;margin:210px auto 30px;perspective:1100px;transform:rotate(-4deg);cursor:pointer}
+.busta>*{position:absolute}
+.retro{inset:0;background:#47708f;box-shadow:0 26px 40px -18px #1d3a5299}
+.busta img{width:62%;left:19%;top:6%;height:88%;object-fit:cover;object-position:50% 55%;transition:transform .9s cubic-bezier(.3,1.25,.5,1),height .6s}
+.tasca{inset:0;width:100%;height:100%;filter:drop-shadow(0 -2px 3px #1d3a5240)}
+.lembo{left:0;top:0;width:100%;height:62%;transform-origin:50% 0;transition:transform .7s cubic-bezier(.5,0,.2,1),z-index 0s .35s;z-index:3;filter:drop-shadow(0 3px 4px #1d3a5255)}
+.busta.aperta .lembo{transform:rotateX(180deg);z-index:0}
+.busta.aperta img{transform:translateY(-66%) rotate(3deg);height:118%;transition-delay:.45s}
+.tasca{z-index:2}.busta img{z-index:1}
+
+.catalogo{background:var(--scuro);color:#fff;padding-top:80px}
+.catalogo iframe{display:block;width:100%;height:min(88vh,900px);border:0;background:var(--scuro)}
+.catalogo :focus-visible{outline-color:#fff}
+
+.saluti{background:var(--salmone);padding:100px var(--lato) 84px}
+.saluti h2{font-weight:300}
+.gigante{display:block;width:fit-content;max-width:100%;font-weight:700;font-size:clamp(2.5rem,11.5vw,10rem);letter-spacing:-.055em;line-height:1.1;text-decoration:none;margin:4px 0 24px -.04em;transition:color .25s}
+.gigante:hover{color:#8f1d25}
+footer{background:var(--salmone);padding:0 var(--lato) 48px;font-size:15px;display:grid;gap:8px}
+
+@media(max-width:1000px){
+  .banco{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .prova{grid-column:1/-1;min-height:380px}
+}
+@media(max-width:760px){
+  nav a:not(:last-child){display:none}
+  .testa{padding-top:20px;justify-content:space-between}
+  .marchio{width:150px;line-height:1.15}
+  .marchio img{width:44px;height:44px}
+  .hero{display:flex;flex-direction:column-reverse;min-height:0}
+  .hero-ciondolo{height:min(54svh,440px)}
+  .hero-testo{padding:18px 0 52px;align-self:stretch}
+  .hero p{margin-top:18px;font-size:1.05rem}
+  .motivi{padding-bottom:8px;gap:2px}
+  .motivi button{width:50px;height:50px}
+  .creazioni{padding:64px 0}
+  .nastro span{height:auto}
+  .nastro a{width:76vw}
+  .nastro img{width:100%;height:102vw;object-fit:cover}
+  .chi,.disegna-testo,.banco,.origami{grid-template-columns:minmax(0,1fr)}
+  .chi img{max-height:86vw}
+  .chi>div{padding:48px 20px 56px}
+  .disegna{padding-top:68px;padding-bottom:64px}
+  .disegna-testo{gap:16px;margin-bottom:28px}
+  .tela{padding:12px 34px}
+  .origami{padding-top:60px;padding-bottom:48px;gap:0}
+  .busta{width:84%;margin-top:190px}
+  .catalogo .riga-titolo{flex-wrap:wrap;gap:12px 20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

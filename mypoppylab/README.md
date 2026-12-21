@@ -10,9 +10,9 @@ Sito statico, nessun cookie né tracker. È una vetrina separata: il catalogo re
 L'indirizzo del catalogo si cambia nella costante `CATALOGO` in `index.html`.
 
 ## Personalizzare
-1. Metti le foto in `foto/` (`chi-sono.jpg`, `01.jpg`…`06.jpg`, quadrate, ~1200px, <300 KB).
-2. In `index.html`, blocco `CONFIGURAZIONE`: didascalie ed eventuale `post:` con il link al singolo post Instagram.
-3. Adatta i testi di "Chi sono" alla tecnica reale (uncinetto, resina, ecc.).
+- `sito.js`, blocco in alto: link Instagram e catalogo, elenco `CREAZIONI` (foto `foto/<id>.jpg`, id = numero nel catalogo).
+- `sito.js`, `MOTIVI`: schemi dei ciondoli. Ogni lettera è una perlina (vedi `COLORI`), le righe si alternano da 13 e 12.
+- `index.html` testi, `stile.css` colori. Font Poppins in locale (`font/`, licenza OFL): nessuna richiesta a Google.
 
 ## Perché non sembra un sito business
 - Nessun prezzo, carrello, "acquista", "ordina", "preventivo" o modulo contatti: si comunica solo via direct Instagram.

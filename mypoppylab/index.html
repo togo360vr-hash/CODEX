@@ -3,214 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Poppy Lab — gioielli con perline Miyuki fatti a mano per passione</title>
-<meta name="claude:search" content="Sito vetrina amatoriale di My Poppy Lab, piccoli gioielli intrecciati a mano con perline in vetro Miyuki. Una pagina con presentazione, galleria di foto delle creazioni e link al profilo Instagram e al catalogo. Toni salmone e kraft con logo a bottone.">
-<meta name="description" content="My Poppy Lab: piccoli gioielli intrecciati a mano con perline giapponesi in vetro Miyuki, su misura e per hobby. Progetto personale senza scopo commerciale.">
-<meta name="robots" content="index, follow">
-<meta property="og:title" content="My Poppy Lab">
-<meta property="og:description" content="Gioielli con perline Miyuki intrecciati a mano, per passione. Seguimi su Instagram.">
+<title>My Poppy Lab, gioielli di perline fatti a mano</title>
+<meta name="claude:search" content="Sito vetrina amatoriale di My Poppy Lab, gioielli intrecciati a mano con perline di vetro Miyuki. Un ciondolo di perline si tesse e dondola in apertura, si può disegnare il proprio schema, aprire una bustina origami, scorrere le foto e sfogliare il catalogo. Campi salmone, bianco e nero.">
+<meta name="description" content="Gioielli intrecciati a mano con ago, filo e perline di vetro giapponesi Miyuki. Progetto personale di Francesca, a Cagliari.">
+<meta name="theme-color" content="#eaa792">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BA%3C/text%3E%3C/svg%3E">
-<style>
-:root{--rosso:#c9705a;--rosso-scuro:#9c4f3d;--salmone:#eaa792;--teal:#3f7a72;--crema:#f6efe4;--carta:#fffdf9;--inchiostro:#2b2220;--tenue:#7a6a5d;--kraft:#c8a57a;--oro:#c99a3e;--r:18px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--crema);color:var(--inchiostro);line-height:1.65;font-size:17px}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.2}
-a{color:var(--rosso-scuro)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-header{padding:18px 0}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:1.3rem;text-decoration:none;color:var(--inchiostro)}
-.logo svg{width:40px;height:40px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.12))}
-nav a{margin-left:18px;text-decoration:none;color:var(--tenue);font-size:.95rem}
-nav a:hover{color:var(--rosso)}
-.hero{padding:56px 0 70px;text-align:center}
-.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:18px 0 14px}
-.hero h1 em{color:var(--rosso);font-style:italic}
-.hero p{max-width:560px;margin:0 auto 30px;color:var(--tenue);font-size:1.1rem}
-.fiore{width:130px;height:130px;filter:drop-shadow(0 6px 14px rgba(156,79,61,.25));animation:gira 40s linear infinite}
-@keyframes gira{to{transform:rotate(360deg)}}
-.motto{display:block;font-family:Georgia,serif;font-style:italic;color:var(--teal);margin-bottom:6px;letter-spacing:.04em}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--rosso);color:#fff;text-decoration:none;padding:14px 26px;border-radius:999px;font-weight:700;transition:.2s}
-.btn.chiaro{background:transparent;color:var(--rosso-scuro);border:2px solid var(--rosso)}.btn.chiaro:hover{color:#fff}
-.azioni{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn:hover{background:var(--rosso-scuro);transform:translateY(-2px)}
-.btn svg{width:20px;height:20px}
-section{padding:64px 0}
-section h2{font-size:2rem;text-align:center;margin-bottom:10px}
-.sotto{text-align:center;color:var(--tenue);margin-bottom:36px}
-.chi{background:var(--carta)}
-.chi .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:44px;align-items:center}
-.chi h2{text-align:left}
-.chi p+p{margin-top:14px}
-.foto-chi{aspect-ratio:3/4;border-radius:var(--r);box-shadow:14px 14px 0 var(--kraft);overflow:hidden;background:#f3d9d2}
-.foto-chi img{width:100%;height:100%;object-fit:cover}
-.galleria{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-.galleria figure{position:relative;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;background:#f1e4dc}
-.galleria img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.galleria figure:hover img{transform:scale(1.05)}
-.galleria figcaption{position:absolute;inset:auto 0 0 0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font-size:.9rem;opacity:0;transition:.3s}
-.galleria figure:hover figcaption{opacity:1}
-@media(hover:none){.galleria figcaption{opacity:1}}
-.segnaposto{width:100%;height:100%;display:grid;place-items:center}
-.segnaposto svg{width:42%;opacity:.55}
-.valori{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.valore{background:var(--carta);border-radius:var(--r);padding:28px}
-.valore h3{font-size:1.25rem;margin:10px 0 6px}
-.valore span{font-size:1.8rem}
-.contatti{text-align:center;background:var(--carta)}
-.catalogo{background:var(--carta)}
-.cornice{border-radius:var(--r);overflow:hidden;background:#1a1412;box-shadow:0 10px 30px rgba(43,34,32,.18)}
-.cornice iframe{display:block;width:100%;height:min(85vh,860px);border:0}
-.catalogo .sotto:last-child{margin:22px 0 0}
-.contatti p{max-width:560px;margin:0 auto 26px;color:var(--tenue)}
-footer{padding:36px 0;font-size:.85rem;color:var(--tenue);text-align:center}
-footer p+p{margin-top:8px}
-.nota{max-width:640px;margin:0 auto}
-@media(max-width:720px){.chi .wrap{grid-template-columns:1fr}.foto-chi{max-width:280px;margin:0 auto}nav{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<meta property="og:title" content="My Poppy Lab">
+<meta property="og:description" content="Gioielli di perline intrecciati a mano, una perlina alla volta.">
+<link rel="icon" href="foto/logo.png">
+<link rel="preload" href="font/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stile.css">
 </head>
 <body>
+<div class="filo" aria-hidden="true"><i></i></div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="papavero" viewBox="0 0 100 100">
-    <circle cx="50" cy="50" r="48" fill="#fff"/>
-    <circle cx="50" cy="50" r="42" fill="none" stroke="#e7a48f" stroke-width="5" opacity=".8"/>
-    <circle cx="50" cy="50" r="31" fill="#eaa792"/>
-    <circle cx="50" cy="50" r="29" fill="none" stroke="#fff" stroke-width=".8" stroke-dasharray="2 2"/>
-    <path d="M61.0 50.0L74.0 50.0M60.8 51.9L69.7 53.5M60.3 53.8L72.6 58.2M59.5 55.5L67.3 60.0M58.4 57.1L68.4 65.4M57.1 58.4L62.9 65.3M55.5 59.5L62.0 70.8M53.8 60.3L56.8 68.8M51.9 60.8L54.2 73.6M50.0 61.0L50.0 70.0M48.1 60.8L45.8 73.6M46.2 60.3L43.2 68.8M44.5 59.5L38.0 70.8M42.9 58.4L37.1 65.3M41.6 57.1L31.6 65.4M40.5 55.5L32.7 60.0M39.7 53.8L27.4 58.2M39.2 51.9L30.3 53.5M39.0 50.0L26.0 50.0M39.2 48.1L30.3 46.5M39.7 46.2L27.4 41.8M40.5 44.5L32.7 40.0M41.6 42.9L31.6 34.6M42.9 41.6L37.1 34.7M44.5 40.5L38.0 29.2M46.2 39.7L43.2 31.2M48.1 39.2L45.8 26.4M50.0 39.0L50.0 30.0M51.9 39.2L54.2 26.4M53.8 39.7L56.8 31.2M55.5 40.5L62.0 29.2M57.1 41.6L62.9 34.7M58.4 42.9L68.4 34.6M59.5 44.5L67.3 40.0M60.3 46.2L72.6 41.8M60.8 48.1L69.7 46.5" stroke="#2b2220" stroke-width=".9" stroke-linecap="round"/>
-    <circle cx="50" cy="50" r="9" fill="#2b2220"/>
-    <g fill="#e9ece9"><circle cx="46.5" cy="46.5" r="1.6"/><circle cx="53.5" cy="46.5" r="1.6"/><circle cx="46.5" cy="53.5" r="1.6"/><circle cx="53.5" cy="53.5" r="1.6"/></g>
-    <path d="M46.5 46.5L53.5 53.5M53.5 46.5L46.5 53.5" stroke="#8fb5ae" stroke-width="1.4" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="ig" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></symbol>
-</svg>
-
-<header>
-  <div class="wrap">
-    <a class="logo" href="#"><svg><use href="#papavero"/></svg>My Poppy Lab</a>
-    <nav><a href="#chi">Chi sono</a><a href="#creazioni">Creazioni</a><a href="#catalogo">Catalogo</a><a href="#contatti">Seguimi</a></nav>
-  </div>
+<header class="testa">
+  <a class="marchio" href="#inizio"><img src="foto/logo.png" alt="" width="56" height="56">My Poppy Lab</a>
+  <nav aria-label="Sezioni">
+    <a href="#creazioni">Creazioni</a>
+    <a href="#disegna">Disegna il tuo</a>
+    <a href="#catalogo">Catalogo</a>
+  </nav>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap">
-      <svg class="fiore" aria-hidden="true"><use href="#papavero"/></svg>
-      <span class="motto">handmade with passion</span>
-      <h1>Ago, filo e tanta<br><em>pazienza</em></h1>
-      <p>Benvenuti nel mio lab, dove tutto prende forma: piccoli gioielli intrecciati a mano con perline giapponesi in vetro Miyuki, creati su misura e per passione a Cagliari.</p>
-      <div class="azioni"><a class="btn" data-ig href="https://www.instagram.com/mypoppylab/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>@mypoppylab</a><a class="btn chiaro" href="#catalogo">Sfoglia il catalogo</a></div>
+  <section class="hero" id="inizio">
+    <div class="hero-testo">
+      <h1><span>Gioielli</span> fatti a&nbsp;mano</h1>
+      <p>Perline di vetro giapponesi Miyuki, intrecciate una ad una con ago e filo. Una vera e propria tessitura.</p>
+      <p class="azioni">
+        <a class="tasto" href="#disegna">Disegna il tuo</a>
+        <a class="tasto vuoto" data-ig href="https://www.instagram.com/mypoppylab/" target="_blank" rel="noopener">@mypoppylab</a>
+      </p>
     </div>
+    <div class="hero-ciondolo">
+      <canvas id="ciondolo" role="img" aria-label="Un ciondolo di perline che si tesse e dondola da una catenina"></canvas>
+      <div class="motivi" id="motivi" role="group" aria-label="Scegli il ciondolo"></div>
+    </div>
+  </section>
+
+  <section class="creazioni" id="creazioni">
+    <div class="riga-titolo">
+      <h2>Dal mio tavolo</h2>
+      <div class="frecce">
+        <button type="button" id="indietro" aria-label="Foto precedenti"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+        <button type="button" id="avanti" aria-label="Foto successive"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+      </div>
+    </div>
+    <div class="nastro" id="nastro" tabindex="0" role="region" aria-label="Foto delle creazioni"></div>
   </section>
 
   <section class="chi" id="chi">
-    <div class="wrap">
-      <div class="foto-chi"><img src="foto/chi-sono.jpg" alt="Collana con ciondolo in perline Miyuki sul cartoncino My Poppy Lab" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'segnaposto',innerHTML:'<svg><use href=&quot;#papavero&quot;/></svg>'}))"></div>
-      <div>
-        <h2>Ciao, sono Francesca</h2>
-        <p>My Poppy Lab è il nome che ho dato al mio hobby: un tavolo, ago, filo e tante minuscole perline giapponesi in vetro Miyuki, intrecciate una a una fino a diventare una vera e propria tessitura. Così nascono fiorellini, cuori, coccinelle, animaletti e piccoli disegni geometrici.</p>
-        <p>Ogni pezzo richiede pazienza e qualche ora di lavoro: lo faccio per il piacere di creare e di provare ogni volta uno schema nuovo. Il bottone del logo è un piccolo omaggio a tutto ciò che si cuce.</p>
-      </div>
+    <img src="foto/p35.jpg" alt="Fiorellini di perline colorate su un vassoio di legno, accanto alle forbicine" loading="lazy">
+    <div>
+      <h2>Ciao, sono Francesca</h2>
+      <p>Benvenuti nel mio lab, a Cagliari, dove tutto prende forma. My Poppy Lab è il mio hobby: ago, filo e tanta pazienza.</p>
+      <ul>
+        <li>Zero plastica</li>
+        <li>Zero componenti pre-confezionati</li>
+        <li>Zero stampi</li>
+      </ul>
     </div>
   </section>
 
-  <section id="creazioni">
-    <div class="wrap">
-      <h2>Dal mio tavolo da lavoro</h2>
-      <p class="sotto">Una selezione dei miei lavori con perline Miyuki.</p>
-      <div class="galleria" id="galleria"></div>
+  <section class="disegna" id="disegna">
+    <div class="disegna-testo">
+      <h2>Disegna il tuo</h2>
+      <p>Scegli un colore e tocca le perline. Misure, colori e soggetti si possono personalizzare; per alcuni gioielli puoi scegliere le perline galvanizzate in oro.</p>
+    </div>
+    <div class="banco">
+      <div class="tela">
+        <canvas id="schema" tabindex="0" role="application" aria-label="Schema di perline. Frecce per spostarti, spazio per mettere la perlina, canc per toglierla." aria-describedby="conta"></canvas>
+      </div>
+      <div class="comandi">
+        <div class="tavolozza" id="tavolozza" role="group" aria-label="Colore delle perline"></div>
+        <p class="nome-colore" id="nomeColore" aria-live="polite"></p>
+        <div class="partenze" id="partenze" role="group" aria-label="Parti da uno schema"></div>
+        <div class="strumenti">
+          <label><input type="checkbox" id="specchio" checked> Simmetrico</label>
+          <button type="button" id="annulla">Annulla</button>
+          <button type="button" id="svuota">Svuota</button>
+        </div>
+        <p class="conta" id="conta"></p>
+        <p class="azioni">
+          <button type="button" class="tasto" id="salva">Salva lo schema</button>
+          <a class="tasto vuoto" data-ig href="https://www.instagram.com/mypoppylab/" target="_blank" rel="noopener">Mandamelo in direct</a>
+        </p>
+        <p class="esito" id="esito" role="status"></p>
+      </div>
+      <div class="prova"><canvas id="prova" role="img" aria-label="Il tuo schema appeso a una catenina"></canvas></div>
+    </div>
+  </section>
+
+  <section class="origami" id="origami">
+    <div>
+      <h2>Anche la bustina è fatta a mano</h2>
+      <p>Ogni gioiello viene confezionato a mano, in una bustina di carta piegata a origami.</p>
+      <button type="button" class="tasto" id="apri" aria-expanded="false" aria-controls="busta">Apri la bustina</button>
+    </div>
+    <div class="busta" id="busta">
+      <div class="retro"></div>
+      <img src="foto/p20.jpg" alt="Collana con un panda di perline sul cartoncino My Poppy Lab" loading="lazy">
+      <svg class="tasca" viewBox="0 0 300 210" preserveAspectRatio="none" aria-hidden="true">
+        <defs><pattern id="carta" width="46" height="46" patternUnits="userSpaceOnUse">
+          <rect width="46" height="46" fill="#6d93b5"/>
+          <g fill="none" stroke="#8fb0cc" stroke-width="1.2"><path d="M0 23q11.500-14 23 0t23 0M0 46q11.500-14 23 0t23 0M0 0q11.500-14 23 0t23 0"/></g>
+          <g fill="#f6e3dc"><circle cx="12" cy="8" r="3"/><circle cx="16" cy="11" r="3"/><circle cx="14.500" cy="15.500" r="3"/><circle cx="9.500" cy="15.500" r="3"/><circle cx="8" cy="11" r="3"/><circle cx="35" cy="31" r="3"/><circle cx="39" cy="34" r="3"/><circle cx="37.500" cy="38.500" r="3"/><circle cx="32.500" cy="38.500" r="3"/><circle cx="31" cy="34" r="3"/></g>
+          <g fill="#c8323a"><circle cx="12" cy="12" r="2"/><circle cx="35" cy="35" r="2"/></g>
+        </pattern></defs>
+        <path d="M0 0L150 118L300 0V210H0Z" fill="url(#carta)"/>
+        <path d="M0 210L122 96M300 210L178 96" stroke="#3f6484" stroke-opacity=".45" fill="none"/>
+        <path d="M0 0L150 118L300 0" stroke="#fff" stroke-opacity=".5" fill="none"/>
+      </svg>
+      <svg class="lembo" viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H300L150 130Z" fill="url(#carta)"/><path d="M0 0L150 130L300 0" stroke="#3f6484" stroke-opacity=".5" fill="none"/>
+      </svg>
     </div>
   </section>
 
   <section class="catalogo" id="catalogo">
-    <div class="wrap">
-      <h2>Il catalogo completo</h2>
-      <p class="sotto">Tutte le creazioni, una per una: tocca una foto per ingrandirla e scorrere le altre.</p>
-      <div class="cornice"><iframe id="cat" title="Catalogo My Poppy Lab" loading="lazy" src="https://poppylab.netlify.app/"></iframe></div>
-      <p class="sotto"><a data-catalogo href="https://poppylab.netlify.app/" target="_blank" rel="noopener">Apri il catalogo a schermo intero ↗</a></p>
+    <div class="riga-titolo">
+      <h2>Il catalogo</h2>
+      <a data-catalogo href="https://poppylab.netlify.app/" target="_blank" rel="noopener">Apri a schermo intero</a>
     </div>
+    <iframe id="cat" title="Catalogo My Poppy Lab" loading="lazy" src="https://poppylab.netlify.app/"></iframe>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="valori">
-        <div class="valore"><span>🪡</span><h3>Fatto davvero a mano</h3><p>Zero plastica, zero componenti pre-confezionati, zero stampi: ogni pezzo nasce dal primo punto all'ultimo, e nessuno è uguale all'altro. Anche la confezione è fatta a mano: ogni gioiello viaggia in una bustina origami.</p></div>
-        <div class="valore"><span>🌼</span><h3>Su misura</h3><p>Misure, colori e soggetti si possono personalizzare e, per alcuni gioielli, si può scegliere la versione con perline Miyuki galvanizzate in oro. Se hai un'idea, scrivimi su Instagram e la realizziamo insieme.</p></div>
-        <div class="valore"><span>🎄</span><h3>Ai mercatini</h3><p>Ogni tanto porto le mie creazioni ai mercatini creativi di Cagliari: gli appuntamenti li annuncio su Instagram.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="contatti" id="contatti">
-    <div class="wrap">
-      <h2>Facciamo due chiacchiere</h2>
-      <p>Per un saluto, un consiglio o per raccontarmi i tuoi progetti, scrivimi in direct su Instagram: è lì che trovi tutte le novità.</p>
-      <a class="btn" data-ig href="https://www.instagram.com/mypoppylab/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>Seguimi su Instagram</a>
-    </div>
+  <section class="saluti" id="contatti">
+    <h2>Ci vediamo su Instagram</h2>
+    <a class="gigante" data-ig href="https://www.instagram.com/mypoppylab/" target="_blank" rel="noopener">@mypoppylab</a>
+    <p>Per un saluto o un'idea da intrecciare, scrivimi in direct. Lì annuncio anche i mercatini a cui partecipo.</p>
   </section>
 </main>
 
 <footer>
-  <div class="wrap nota">
-    <p>My Poppy Lab è un progetto personale e amatoriale, senza finalità commerciali. Questo sito non vende prodotti né servizi e non raccoglie dati personali.</p>
-    <p>Nessun cookie, nessun tracciamento. Foto e creazioni sono originali: per favore non riutilizzarle senza permesso.</p>
-    <p>© <span id="anno"></span> My Poppy Lab</p>
-  </div>
+  <p>My Poppy Lab è un progetto personale e amatoriale. Questo sito non vende prodotti e non raccoglie dati: niente cookie, niente tracciamento.</p>
+  <p>Foto e creazioni sono originali: per favore non riutilizzarle senza permesso.</p>
 </footer>
 
-<script>
-/* ==== CONFIGURAZIONE: modifica solo qui ==== */
-const INSTAGRAM = "https://www.instagram.com/mypoppylab/";
-const CATALOGO = "https://poppylab.netlify.app/";
-/* Metti le foto in /foto e aggiungile qui (file, didascalia, link opzionale al post) */
-const CREAZIONI = [
-  { file: "foto/03.jpg", testo: "Orecchini margherita", post: CATALOGO + "#p03" },
-  { file: "foto/08.jpg", testo: "Orecchini fiorellino", post: CATALOGO + "#p08" },
-  { file: "foto/12.jpg", testo: "Bracciale di fiori colorati", post: CATALOGO + "#p12" },
-  { file: "foto/18.jpg", testo: "Collana cuore a scacchi", post: CATALOGO + "#p18" },
-  { file: "foto/22.jpg", testo: "Collana cuore bianco", post: CATALOGO + "#p22" },
-  { file: "foto/30.jpg", testo: "Collana cuoricino", post: CATALOGO + "#p30" },
-  { file: "foto/36.jpg", testo: "Spilla con charm", post: CATALOGO + "#p36" },
-  { file: "foto/44.jpg", testo: "Confezione origami fatta a mano", post: CATALOGO + "#p44" },
-  { file: "foto/52.jpg", testo: "Anelli a fascia", post: CATALOGO + "#p52" },
-  { file: "foto/60.jpg", testo: "Bracciale con nappine", post: CATALOGO + "#p60" },
-  { file: "foto/70.jpg", testo: "Collane a cuore", post: CATALOGO + "#p70" },
-  { file: "foto/80.jpg", testo: "Edizione Natale", post: CATALOGO + "#p80" }
-];
-/* =========================================== */
-
-document.querySelectorAll("[data-ig]").forEach(a => a.href = INSTAGRAM);
-document.querySelectorAll("[data-catalogo]").forEach(a => a.href = CATALOGO);
-document.getElementById("anno").textContent = new Date().getFullYear();
-
-const segnaposto = () => {
-  const d = document.createElement("div");
-  d.className = "segnaposto";
-  d.innerHTML = '<svg><use href="#papavero"/></svg>';
-  return d;
-};
-const g = document.getElementById("galleria");
-const cat = document.getElementById("cat");
-cat.src = CATALOGO;
-CREAZIONI.forEach(c => {
-  const a = document.createElement("a");
-  a.href = c.post || INSTAGRAM; a.target = "_blank"; a.rel = "noopener";
-  if (c.post) a.addEventListener("click", e => {
-    e.preventDefault();
-    cat.src = c.post;
-    document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
-  });
-  const f = document.createElement("figure");
-  const img = new Image();
-  img.loading = "lazy"; img.alt = c.testo; img.src = c.file;
-  img.onerror = () => img.replaceWith(segnaposto());
-  const cap = document.createElement("figcaption");
-  cap.textContent = c.testo;
-  f.append(img, cap); a.append(f); g.append(a);
-});
-</script>
+<script src="sito.js"></script>
 </body>
 </html>
