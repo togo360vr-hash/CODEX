@@ -20,19 +20,20 @@
 <header class="testa">
   <a class="marchio" href="#inizio"><img src="foto/logo.png" alt="" width="56" height="56">My Poppy Lab</a>
   <nav aria-label="Sezioni">
-    <a href="#creazioni">Creazioni</a>
-    <a href="#disegna">Disegna il tuo</a>
-    <a href="#catalogo">Catalogo</a>
+    <a data-t href="#creazioni">Creazioni</a>
+    <a data-t href="#disegna">Disegna il tuo</a>
+    <a data-t href="#catalogo">Catalogo</a>
   </nav>
+  <button type="button" class="lingua" id="lingua" lang="ja">日本語</button>
 </header>
 
 <main>
   <section class="hero" id="inizio">
     <div class="hero-testo">
-      <h1><span>Gioielli</span> fatti a&nbsp;mano</h1>
-      <p>Perline di vetro giapponesi Miyuki, intrecciate una ad una con ago e filo. Una vera e propria tessitura.</p>
+      <h1 data-t><span>Gioielli</span> fatti a&nbsp;mano</h1>
+      <p data-t>Perline di vetro giapponesi Miyuki, intrecciate una ad una con ago e filo. Una vera e propria tessitura.</p>
       <p class="azioni">
-        <a class="tasto" href="#disegna">Disegna il tuo</a>
+        <a data-t class="tasto" href="#disegna">Disegna il tuo</a>
         <a class="tasto vuoto" data-ig href="https://www.instagram.com/mypoppylab/" target="_blank" rel="noopener">@mypoppylab</a>
       </p>
     </div>
@@ -44,7 +45,7 @@
 
   <section class="creazioni" id="creazioni">
     <div class="riga-titolo">
-      <h2>Dal mio tavolo</h2>
+      <h2 data-t>Dal mio tavolo</h2>
       <div class="frecce">
         <button type="button" id="indietro" aria-label="Foto precedenti"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
         <button type="button" id="avanti" aria-label="Foto successive"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
@@ -56,20 +57,20 @@
   <section class="chi" id="chi">
     <img src="foto/p35.jpg" alt="Fiorellini di perline colorate su un vassoio di legno, accanto alle forbicine" loading="lazy">
     <div>
-      <h2>Ciao, sono Francesca</h2>
-      <p>Benvenuti nel mio lab, a Cagliari, dove tutto prende forma. My Poppy Lab è il mio hobby: ago, filo e tanta pazienza.</p>
+      <h2 data-t>Ciao, sono Francesca</h2>
+      <p data-t>Benvenuti nel mio lab, a Cagliari, dove tutto prende forma. My Poppy Lab è il mio hobby: ago, filo e tanta pazienza.</p>
       <ul>
-        <li>Zero plastica</li>
-        <li>Zero componenti pre-confezionati</li>
-        <li>Zero stampi</li>
+        <li data-t>Zero plastica</li>
+        <li data-t>Zero componenti pre-confezionati</li>
+        <li data-t>Zero stampi</li>
       </ul>
     </div>
   </section>
 
   <section class="disegna" id="disegna">
     <div class="disegna-testo">
-      <h2>Disegna il tuo</h2>
-      <p>Scegli un colore e tocca le perline. Misure, colori e soggetti si possono personalizzare; per alcuni gioielli puoi scegliere le perline galvanizzate in oro.</p>
+      <h2 data-t>Disegna il tuo</h2>
+      <p data-t>Scegli un colore e tocca le perline. Misure, colori e soggetti si possono personalizzare; per alcuni gioielli puoi scegliere le perline galvanizzate in oro.</p>
     </div>
     <div class="banco">
       <div class="tela">
@@ -80,14 +81,14 @@
         <p class="nome-colore" id="nomeColore" aria-live="polite"></p>
         <div class="partenze" id="partenze" role="group" aria-label="Parti da uno schema"></div>
         <div class="strumenti">
-          <label><input type="checkbox" id="specchio" checked> Simmetrico</label>
-          <button type="button" id="annulla">Annulla</button>
-          <button type="button" id="svuota">Svuota</button>
+          <label><input type="checkbox" id="specchio" checked> <span data-t>Simmetrico</span></label>
+          <button type="button" id="annulla" data-t>Annulla</button>
+          <button type="button" id="svuota" data-t>Svuota</button>
         </div>
         <p class="conta" id="conta"></p>
         <p class="azioni">
-          <button type="button" class="tasto" id="salva">Salva lo schema</button>
-          <a class="tasto vuoto" data-ig href="https://www.instagram.com/mypoppylab/" target="_blank" rel="noopener">Mandamelo in direct</a>
+          <button type="button" class="tasto" id="salva" data-t>Salva lo schema</button>
+          <a class="tasto vuoto" data-ig href="https://www.instagram.com/mypoppylab/" target="_blank" rel="noopener" data-t>Mandamelo in direct</a>
         </p>
         <p class="esito" id="esito" role="status"></p>
       </div>
@@ -97,8 +98,8 @@
 
   <section class="origami" id="origami">
     <div>
-      <h2>Anche la bustina è fatta a mano</h2>
-      <p>Ogni gioiello viene confezionato a mano, in una bustina di carta piegata a origami.</p>
+      <h2 data-t>Anche la bustina è fatta a mano</h2>
+      <p data-t>Ogni gioiello viene confezionato a mano, in una bustina di carta piegata a origami.</p>
       <button type="button" class="tasto" id="apri" aria-expanded="false" aria-controls="busta">Apri la bustina</button>
     </div>
     <div class="busta" id="busta">
@@ -123,24 +124,25 @@
 
   <section class="catalogo" id="catalogo">
     <div class="riga-titolo">
-      <h2>Il catalogo</h2>
-      <a data-catalogo href="https://poppylab.netlify.app/" target="_blank" rel="noopener">Apri a schermo intero</a>
+      <h2 data-t>Il catalogo</h2>
+      <a data-catalogo href="https://poppylab.netlify.app/" target="_blank" rel="noopener" data-t>Apri a schermo intero</a>
     </div>
     <iframe id="cat" title="Catalogo My Poppy Lab" loading="lazy" src="https://poppylab.netlify.app/"></iframe>
   </section>
 
   <section class="saluti" id="contatti">
-    <h2>Ci vediamo su Instagram</h2>
+    <h2 data-t>Ci vediamo su Instagram</h2>
     <a class="gigante" data-ig href="https://www.instagram.com/mypoppylab/" target="_blank" rel="noopener">@mypoppylab</a>
-    <p>Per un saluto o un'idea da intrecciare, scrivimi in direct. Lì annuncio anche i mercatini a cui partecipo.</p>
+    <p data-t>Per un saluto o un'idea da intrecciare, scrivimi in direct. Lì annuncio anche i mercatini a cui partecipo.</p>
   </section>
 </main>
 
 <footer>
-  <p>My Poppy Lab è un progetto personale e amatoriale. Questo sito non vende prodotti e non raccoglie dati: niente cookie, niente tracciamento.</p>
-  <p>Foto e creazioni sono originali: per favore non riutilizzarle senza permesso.</p>
+  <p data-t>My Poppy Lab è un progetto personale e amatoriale. Questo sito non vende prodotti e non raccoglie dati: niente cookie, niente tracciamento.</p>
+  <p data-t>Foto e creazioni sono originali: per favore non riutilizzarle senza permesso.</p>
 </footer>
 
+<script src="ja.js"></script>
 <script src="sito.js"></script>
 </body>
 </html>

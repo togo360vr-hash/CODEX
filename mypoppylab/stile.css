@@ -1,10 +1,13 @@
 @font-face{font-family:Poppins;font-weight:300;font-display:swap;src:url(font/poppins-latin-300-normal.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(font/poppins-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(font/poppins-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto JP";font-weight:300;font-display:swap;src:url(font/noto-jp-300.woff2) format("woff2");unicode-range:U+3000-30FF,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:"Noto JP";font-weight:400;font-display:swap;src:url(font/noto-jp-400.woff2) format("woff2");unicode-range:U+3000-30FF,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:"Noto JP";font-weight:700;font-display:swap;src:url(font/noto-jp-700.woff2) format("woff2");unicode-range:U+3000-30FF,U+4E00-9FFF,U+FF00-FFEF}
 :root{color-scheme:light;--salmone:#eaa792;--nero:#1d1a19;--bianco:#fff;--rosso:#c8323a;--verde:#1f5a52;--scuro:#1a1412;--lato:max(20px,calc((100vw - 1240px)/2))}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{font:400 17px/1.55 Poppins,"Segoe UI",sans-serif;color:var(--nero);background:var(--bianco);overflow-x:clip}
+body{font:400 17px/1.55 Poppins,"Noto JP","Hiragino Sans","Yu Gothic",Meiryo,"Segoe UI",sans-serif;color:var(--nero);background:var(--bianco);overflow-x:clip}
 h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
 h2{font-size:clamp(2rem,4.4vw,3.25rem)}
 p{max-width:36em;text-wrap:pretty}
@@ -24,6 +27,14 @@ button{cursor:pointer}
 nav{display:flex;gap:28px}
 nav a,.riga-titolo a{text-decoration:none;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 2px no-repeat;transition:background-size .3s}
 nav a:hover,.riga-titolo a{background-size:100% 2px}
+
+.lingua,nav a{white-space:nowrap}
+.lingua{min-height:44px;padding:0 14px;border:2px solid var(--nero);border-radius:6px;background:none;font-weight:700;transition:background .2s,color .2s}
+.lingua:hover{background:var(--nero);color:#fff}
+:lang(ja){word-break:auto-phrase;line-break:strict}
+:lang(ja) :is(h1,h2){letter-spacing:0;line-height:1.2}
+:lang(ja) .hero h1{font-size:clamp(2.9rem,7vw,6.2rem);letter-spacing:-.03em;line-height:1.1}
+:lang(ja) :is(p,li){line-height:1.8}
 
 .tasto{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:2px solid var(--nero);border-radius:6px;background:var(--nero);color:#fff;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s;box-shadow:0 0 0 var(--nero)}
 .tasto.vuoto{background:none;color:inherit}
@@ -120,7 +131,9 @@ footer{background:var(--salmone);padding:0 var(--lato) 48px;font-size:15px;displ
 @media(max-width:760px){
   nav a:not(:last-child){display:none}
   .testa{padding-top:20px;justify-content:space-between}
-  .marchio{width:150px;line-height:1.15}
+  .marchio{width:150px;line-height:1.15;margin-right:auto}
+  .testa{gap:12px}
+  .lingua{padding:0 10px}
   .marchio img{width:44px;height:44px}
   .hero{display:flex;flex-direction:column-reverse;min-height:0}
   .hero-ciondolo{height:min(54svh,440px)}
@@ -142,4 +155,5 @@ footer{background:var(--salmone);padding:0 var(--lato) 48px;font-size:15px;displ
   .busta{width:84%;margin-top:190px}
   .catalogo .riga-titolo{flex-wrap:wrap;gap:12px 20px}
 }
+@media(max-width:480px){nav{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

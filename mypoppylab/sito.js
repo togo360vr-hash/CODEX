@@ -19,6 +19,27 @@ const CREAZIONI = [
 /* ======================= */
 
 const $ = id => document.getElementById(id);
+/* ---------- Lingua: i testi italiani sono la chiave, le traduzioni stanno in ja.js ---------- */
+const chiede = new URLSearchParams(location.search).get("lang");
+let lingua = "it";
+try { lingua = localStorage.getItem("mypoppylab-lingua") || (navigator.language.startsWith("ja") ? "ja" : "it"); } catch {}
+if (chiede === "ja" || chiede === "it") lingua = chiede;
+const t = testo => {
+  if (lingua !== "ja") return testo;
+  if (testo.startsWith("Parti da: ")) return t(testo.slice(10)) + "から始める";
+  return JA[testo] ?? testo;
+};
+function traduci() {
+  document.documentElement.lang = lingua;
+  for (const e of document.querySelectorAll("[data-t]")) { e.testoIt ??= e.innerHTML.trim(); e.innerHTML = t(e.testoIt); }
+  for (const a of ["aria-label", "alt", "title"]) for (const e of document.querySelectorAll(`[${a}]`)) {
+    e.attrIt ??= {}; e.attrIt[a] ??= e.getAttribute(a); e.setAttribute(a, t(e.attrIt[a]));
+  }
+  traduci.titolo ??= document.title; document.title = t(traduci.titolo);
+  const d = document.querySelector("meta[name=description]"); traduci.desc ??= d.content; d.content = t(traduci.desc);
+  $("lingua").textContent = lingua === "ja" ? "Italiano" : "日本語"; $("lingua").lang = lingua === "ja" ? "it" : "ja";
+}
+
 const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.querySelectorAll("[data-ig]").forEach(a => a.href = INSTAGRAM);
 document.querySelectorAll("[data-catalogo]").forEach(a => a.href = CATALOGO);
@@ -199,7 +220,7 @@ for (const c of CREAZIONI) {
   const a = document.createElement("a"), s = document.createElement("span"), i = new Image(), b = document.createElement("b");
   a.href = CATALOGO + "#" + c.id; a.target = "_blank"; a.rel = "noopener"; a.draggable = false;
   i.src = "foto/" + c.id + ".jpg"; i.alt = c.testo; i.draggable = false;
-  b.textContent = c.testo; s.append(i); a.append(s, b); nastro.append(a);
+  b.textContent = c.testo; b.dataset.t = ""; s.append(i); a.append(s, b); nastro.append(a);
   a.onclick = e => {
     if (e.ctrlKey || e.metaKey) return;
     e.preventDefault();
@@ -253,7 +274,7 @@ function disegnaSchema() {
 function aggiorna() {
   disegnaSchema(); prova.mostra(disegno, false);
   const n = disegno.flat().filter(k => k !== ".").length;
-  $("conta").textContent = n === 1 ? "1 perlina" : n + " perline";
+  $("conta").textContent = lingua === "ja" ? `ビーズ ${n}粒` : n === 1 ? "1 perlina" : n + " perline";
   $("annulla").disabled = !storia.length;
   $("svuota").disabled = $("salva").disabled = !n;
   try { localStorage.setItem(MEMORIA, JSON.stringify(disegno)); } catch {}
@@ -297,7 +318,7 @@ for (const k of [...Object.keys(COLORI), "."]) {
   if (k === ".") { g.strokeStyle = "#1d1a19"; g.lineWidth = 6; g.beginPath(); g.roundRect(8, 8, 80, 80, 16); g.moveTo(26, 70); g.lineTo(70, 26); g.stroke(); }
   else g.drawImage(timbro(k, 96), 0, 0);
   b.type = "button"; b.title = nome; b.setAttribute("aria-label", nome); b.append(c);
-  b.onclick = () => { colore = k; $("nomeColore").textContent = nome; for (const x of $("tavolozza").children) x.setAttribute("aria-pressed", x === b); };
+  b.onclick = () => { colore = k; $("nomeColore").textContent = t(nome); for (const x of $("tavolozza").children) x.setAttribute("aria-pressed", x === b); };
   $("tavolozza").append(b);
   if (k === colore) b.click();
 }
@@ -315,12 +336,12 @@ $("salva").onclick = () => {
   const g = c.getContext("2d");
   g.fillStyle = "#eaa792"; g.fillRect(0, 0, 1080, 1300);
   disegno.forEach((q, r) => q.forEach((k, x) => k !== "." && g.drawImage(timbro(k, u), m + posX(r, x) * u, 90 + r * u, u, u)));
-  g.fillStyle = "#1d1a19"; g.font = "700 40px Poppins, sans-serif"; g.fillText("Il mio schema per @mypoppylab", m, 1160);
+  g.fillStyle = "#1d1a19"; g.font = '700 40px Poppins, "Noto JP", sans-serif'; g.fillText(t("Il mio schema per @mypoppylab"), m, 1160);
   const usati = {}; disegno.flat().forEach(k => { if (k !== ".") usati[k] = (usati[k] || 0) + 1; });
   let x = m;
   for (const [k, n] of Object.entries(usati).sort((a, b) => b[1] - a[1])) {
     if (x > 960) break;
-    g.drawImage(timbro(k, 36), x, 1195); g.font = "400 28px Poppins, sans-serif"; g.fillText(n, x + 44, 1223); x += 62 + g.measureText(n).width;
+    g.drawImage(timbro(k, 36), x, 1195); g.font = '400 28px Poppins, "Noto JP", sans-serif'; g.fillText(n, x + 44, 1223); x += 62 + g.measureText(n).width;
   }
   c.toBlob(async blob => {
     const file = new File([blob], "schema-mypoppylab.png", { type: "image/png" });
@@ -329,7 +350,7 @@ $("salva").onclick = () => {
     }
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    $("esito").textContent = "Immagine creata: allegala in un direct a @mypoppylab.";
+    $("esito").textContent = t("Immagine creata: allegala in un direct a @mypoppylab.");
   }, "image/png");
 };
 aggiorna();
@@ -339,7 +360,7 @@ const busta = $("busta");
 const gira = stato => {
   busta.classList.toggle("aperta", stato);
   $("apri").setAttribute("aria-expanded", busta.classList.contains("aperta"));
-  $("apri").textContent = busta.classList.contains("aperta") ? "Chiudi la bustina" : "Apri la bustina";
+  $("apri").textContent = t(busta.classList.contains("aperta") ? "Chiudi la bustina" : "Apri la bustina");
 };
 $("apri").onclick = busta.onclick = () => gira();
 const guarda = new IntersectionObserver(e => { if (e.at(-1).isIntersecting) { guarda.disconnect(); setTimeout(() => gira(true), 350); } }, { threshold: .9 });
@@ -352,3 +373,17 @@ const scorri = () => {
   filo.style.clipPath = `inset(0 ${100 - Math.min(100, p * 100)}% 0 0)`;
 };
 addEventListener("scroll", scorri, { passive: true }); scorri();
+
+/* ---------- Cambio lingua ---------- */
+function rinfresca() {
+  traduci();
+  $("nomeColore").textContent = t(colore === "." ? "Togli perlina" : COLORI[colore][0]);
+  $("apri").textContent = t(busta.classList.contains("aperta") ? "Chiudi la bustina" : "Apri la bustina");
+  $("esito").textContent = "";
+}
+$("lingua").onclick = () => {
+  lingua = lingua === "ja" ? "it" : "ja";
+  try { localStorage.setItem("mypoppylab-lingua", lingua); } catch {}
+  rinfresca(); aggiorna();
+};
+rinfresca(); aggiorna();

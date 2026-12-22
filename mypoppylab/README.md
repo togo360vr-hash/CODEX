@@ -12,6 +12,7 @@ L'indirizzo del catalogo si cambia nella costante `CATALOGO` in `index.html`.
 ## Personalizzare
 - `sito.js`, blocco in alto: link Instagram e catalogo, elenco `CREAZIONI` (foto `foto/<id>.jpg`, id = numero nel catalogo).
 - `sito.js`, `MOTIVI`: schemi dei ciondoli. Ogni lettera è una perlina (vedi `COLORI`), le righe si alternano da 13 e 12.
+- `ja.js`: traduzione giapponese (chiave = testo italiano). Link diretto: `?lang=ja`. I font `noto-jp-*` contengono solo i caratteri usati.
 - `index.html` testi, `stile.css` colori. Font Poppins in locale (`font/`, licenza OFL): nessuna richiesta a Google.
 
 ## Perché non sembra un sito business
