@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Poppy Lab, gioielli di perline fatti a mano</title>
+<meta name="claude:search" content="Sito vetrina amatoriale di My Poppy Lab, gioielli intrecciati a mano con perline di vetro Miyuki. Un ciondolo di perline si tesse e dondola in apertura, si può disegnare il proprio schema, aprire una bustina origami, scorrere le foto e sfogliare il catalogo. Campi salmone, bianco e nero.">
+<meta name="description" content="Gioielli intrecciati a mano con ago, filo e perline di vetro giapponesi Miyuki. Progetto personale di Francesca, a Cagliari.">
+<meta name="theme-color" content="#eaa792">
+<meta property="og:type" content="website">
+<meta property="og:title" content="My Poppy Lab">
+<meta property="og:description" content="Gioielli di perline intrecciati a mano, una perlina alla volta.">
+<link rel="icon" href="foto/logo.png">
+<link rel="preload" href="font/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<div class="filo" aria-hidden="true"><i></i></div>
+
+<header class="testa">
+  <a class="marchio" href="#inizio"><img src="foto/logo.png" alt="" width="56" height="56">My Poppy Lab</a>
+  <nav aria-label="Sezioni">
+    <a data-t href="#creazioni">Creazioni</a>
+    <a data-t href="#disegna">Disegna il tuo</a>
+    <a data-t href="#catalogo">Catalogo</a>
+  </nav>
+  <button type="button" class="lingua" id="lingua" lang="ja">日本語</button>
+</header>
+
+<main>
+  <section class="hero" id="inizio">
+    <div class="hero-testo">
+      <h1 data-t><span>Gioielli</span> fatti a&nbsp;mano</h1>
+      <p data-t>Perline di vetro giapponesi Miyuki, intrecciate una ad una con ago e filo. Una vera e propria tessitura.</p>
+      <p class="azioni">
+        <a data-t class="tasto" href="#disegna">Disegna il tuo</a>
+        <a class="tasto vuoto" data-ig href="https://www.instagram.com/mypoppylab/" target="_blank" rel="noopener">@mypoppylab</a>
+      </p>
+    </div>
+    <div class="hero-ciondolo">
+      <canvas id="ciondolo" role="img" aria-label="Un ciondolo di perline che si tesse e dondola da una catenina"></canvas>
+      <div class="motivi" id="motivi" role="group" aria-label="Scegli il ciondolo"></div>
+    </div>
+  </section>
+
+  <section class="creazioni" id="creazioni">
+    <div class="riga-titolo">
+      <h2 data-t>Dal mio tavolo</h2>
+      <div class="frecce">
+        <button type="button" id="indietro" aria-label="Foto precedenti"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+        <button type="button" id="avanti" aria-label="Foto successive"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+      </div>
+    </div>
+    <div class="nastro" id="nastro" tabindex="0" role="region" aria-label="Foto delle creazioni"></div>
+  </section>
+
+  <section class="chi" id="chi">
+    <img src="foto/p35.jpg" alt="Fiorellini di perline colorate su un vassoio di legno, accanto alle forbicine" loading="lazy">
+    <div>
+      <h2 data-t>Ciao, sono Francesca</h2>
+      <p data-t>Benvenuti nel mio lab, a Cagliari, dove tutto prende forma. My Poppy Lab è il mio hobby: ago, filo e tanta pazienza.</p>
+      <ul>
+        <li data-t>Zero plastica</li>
+        <li data-t>Zero componenti pre-confezionati</li>
+        <li data-t>Zero stampi</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="disegna" id="disegna">
+    <div class="disegna-testo">
+      <h2 data-t>Disegna il tuo</h2>
+      <p data-t>Scegli un colore e tocca le perline. Misure, colori e soggetti si possono personalizzare; per alcuni gioielli puoi scegliere le perline galvanizzate in oro.</p>
+    </div>
+    <div class="banco">
+      <div class="tela">
+        <canvas id="schema" tabindex="0" role="application" aria-label="Schema di perline. Frecce per spostarti, spazio per mettere la perlina, canc per toglierla." aria-describedby="conta"></canvas>
+      </div>
+      <div class="comandi">
+        <div class="tavolozza" id="tavolozza" role="group" aria-label="Colore delle perline"></div>
+        <p class="nome-colore" id="nomeColore" aria-live="polite"></p>
+        <div class="partenze" id="partenze" role="group" aria-label="Parti da uno schema"></div>
+        <div class="strumenti">
+          <label><input type="checkbox" id="specchio" checked> <span data-t>Simmetrico</span></label>
+          <button type="button" id="annulla" data-t>Annulla</button>
+          <button type="button" id="svuota" data-t>Svuota</button>
+        </div>
+        <p class="conta" id="conta"></p>
+        <p class="azioni">
+          <button type="button" class="tasto" id="salva" data-t>Salva lo schema</button>
+          <a class="tasto vuoto" data-ig href="https://www.instagram.com/mypoppylab/" target="_blank" rel="noopener" data-t>Mandamelo in direct</a>
+        </p>
+        <p class="esito" id="esito" role="status"></p>
+      </div>
+      <div class="prova"><canvas id="prova" role="img" aria-label="Il tuo schema appeso a una catenina"></canvas></div>
+    </div>
+  </section>
+
+  <section class="origami" id="origami">
+    <div>
+      <h2 data-t>Anche la bustina è fatta a mano</h2>
+      <p data-t>Ogni gioiello viene confezionato a mano, in una bustina di carta piegata a origami.</p>
+      <button type="button" class="tasto" id="apri" aria-expanded="false" aria-controls="busta">Apri la bustina</button>
+    </div>
+    <div class="busta" id="busta">
+      <div class="retro"></div>
+      <img src="foto/p20.jpg" alt="Collana con un panda di perline sul cartoncino My Poppy Lab" loading="lazy">
+      <svg class="tasca" viewBox="0 0 300 210" preserveAspectRatio="none" aria-hidden="true">
+        <defs><pattern id="carta" width="46" height="46" patternUnits="userSpaceOnUse">
+          <rect width="46" height="46" fill="#6d93b5"/>
+          <g fill="none" stroke="#8fb0cc" stroke-width="1.2"><path d="M0 23q11.500-14 23 0t23 0M0 46q11.500-14 23 0t23 0M0 0q11.500-14 23 0t23 0"/></g>
+          <g fill="#f6e3dc"><circle cx="12" cy="8" r="3"/><circle cx="16" cy="11" r="3"/><circle cx="14.500" cy="15.500" r="3"/><circle cx="9.500" cy="15.500" r="3"/><circle cx="8" cy="11" r="3"/><circle cx="35" cy="31" r="3"/><circle cx="39" cy="34" r="3"/><circle cx="37.500" cy="38.500" r="3"/><circle cx="32.500" cy="38.500" r="3"/><circle cx="31" cy="34" r="3"/></g>
+          <g fill="#c8323a"><circle cx="12" cy="12" r="2"/><circle cx="35" cy="35" r="2"/></g>
+        </pattern></defs>
+        <path d="M0 0L150 118L300 0V210H0Z" fill="url(#carta)"/>
+        <path d="M0 210L122 96M300 210L178 96" stroke="#3f6484" stroke-opacity=".45" fill="none"/>
+        <path d="M0 0L150 118L300 0" stroke="#fff" stroke-opacity=".5" fill="none"/>
+      </svg>
+      <svg class="lembo" viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H300L150 130Z" fill="url(#carta)"/><path d="M0 0L150 130L300 0" stroke="#3f6484" stroke-opacity=".5" fill="none"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="catalogo" id="catalogo">
+    <div class="riga-titolo">
+      <h2 data-t>Il catalogo</h2>
+      <a data-catalogo href="https://poppylab.netlify.app/" target="_blank" rel="noopener" data-t>Apri a schermo intero</a>
+    </div>
+    <iframe id="cat" title="Catalogo My Poppy Lab" loading="lazy" src="https://poppylab.netlify.app/"></iframe>
+  </section>
+
+  <section class="saluti" id="contatti">
+    <h2 data-t>Ci vediamo su Instagram</h2>
+    <a class="gigante" data-ig href="https://www.instagram.com/mypoppylab/" target="_blank" rel="noopener">@mypoppylab</a>
+    <p data-t>Per un saluto o un'idea da intrecciare, scrivimi in direct. Lì annuncio anche i mercatini a cui partecipo.</p>
+  </section>
+</main>
+
+<footer>
+  <p data-t>My Poppy Lab è un progetto personale e amatoriale. Questo sito non vende prodotti e non raccoglie dati: niente cookie, niente tracciamento.</p>
+  <p data-t>Foto e creazioni sono originali: per favore non riutilizzarle senza permesso.</p>
+</footer>
+
+<script src="ja.js"></script>
+<script src="sito.js"></script>
+</body>
+</html>
